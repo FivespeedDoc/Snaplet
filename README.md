@@ -1,2 +1,80 @@
-# Snaplet
-A native macOS menu bar app for screenshots, scrolling capture, on-device OCR, background removal, annotations and screen recording.
+<p align="center">
+  <img src="docs/assets/icon.png" width="88" height="88" alt="">
+</p>
+<h1 align="center">Snaplet</h1>
+<p align="center">一款原生 macOS 菜单栏截图工具。支持滚动长截图、本机文字识别、抠图、标注和录屏。</p>
+<p align="center">
+  <a href="README.en.md">English</a> ·
+  <a href="#快速开始">快速开始</a> ·
+  <a href="docs/guide.md">使用指南</a> ·
+  <a href="PERFORMANCE.md">性能测试</a>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/menu-zh-dark.png">
+    <img src="docs/assets/menu-zh.png" width="330" alt="Snaplet 中文面板，包含区域、窗口、全屏截图及其他工具">
+  </picture>
+</p>
+
+## 快速开始
+
+**Snaplet 1.6.0** 适用于搭载 Apple 芯片、运行 macOS 15 或更高版本的 Mac。请先安装 Xcode，推荐使用 Xcode 26 或更新版本。使用新版 SDK 构建后，macOS 26 及以上可显示原生液态玻璃控件。
+
+```sh
+git clone https://github.com/FivespeedDoc/Snaplet.git
+cd Snaplet
+./build.sh
+open dist/Snaplet.app
+```
+
+也可以[下载源码 ZIP](https://github.com/FivespeedDoc/Snaplet/archive/refs/heads/main.zip)，解压后在包含 `build.sh` 的目录运行最后两行命令。脚本使用 Apple 系统框架和本机签名，无需安装第三方依赖。构建产物未经 Apple 公证。
+
+启动后，点击菜单栏的取景框图标，或按 **⌃⇧1** 打开面板。第一次截图时，在「系统设置 → 隐私与安全性 → 屏幕与系统音频录制」允许 Snaplet。只处理已有图片时无需读屏权限。
+
+**试一下**　按 **⌃⇧4** 框选区域，松开鼠标即可粘贴截图。点击右下角预览进入标注，也可以把预览直接拖到聊天窗口或文档里。
+
+## 默认快捷键
+
+⌃ 是 Control，⇧ 是 Shift。可在「设置 → 快捷键」重新分配，也可以给抠图、取色和贴图单独设快捷键。
+
+| 快捷键 | 操作 |
+| --- | --- |
+| ⌃⇧1 | 打开或收起菜单面板 |
+| ⌃⇧2 | 框选并复制文字、二维码或条形码内容 |
+| ⌃⇧3 | 截取鼠标所在的显示器 |
+| ⌃⇧4 | 冻结画面，拖选区域 |
+| ⌃⇧5 | 选择并截取窗口 |
+| ⌃⇧6 | 开始纵向长截图，再按一次完成 |
+| ⌃⇧7 | 框选录屏区域，再按一次停止 |
+
+## 常用场景
+
+**截取整篇文章**　按 ⌃⇧6 框选正文，在高亮区域内向下滚动。浮窗实时显示已拼接的长图，点击缩略图可查看最新一屏。遇到「未接上」时，稍微回滚到预览中的内容再继续。横向长图从「更多工具 → 横向长截图」进入，向右滚动。
+
+**提取文字或主体**　快捷识别会优先读取条码。需要校对代码缩进或更改识别语言时，选择「更多工具 → 框选并校对文字」。用「框选抠图」提取主体，在原图上按住 Shift 点选多个对象，再保存透明 PNG。两项功能都使用本机 Apple Vision。
+
+**对照与标注**　把参考图置顶，用滚轮缩放。点击截图预览可以加箭头、文字、序号或实色遮挡。在历史记录里按顺序勾选多张截图，可横向或纵向拼图。
+
+**保留 HDR 高光**　默认开启高光检测。检测到超出 SDR 白点的高光时，保存 HEIC 原图可以保留 ISO 增益图。普通截图沿用所选格式。长截图、标注、抠图和拼图使用 SDR。
+
+**录制操作步骤**　在「录制屏幕」中选择窗口、区域或全屏，按需开启系统声音或麦克风。停止后可裁剪并导出 MP4 或无声 GIF。MP4 默认选用 H.265，也可以切换为 H.264。
+
+## 隐私与分享
+
+- 框选时，Snaplet 会在内存中冻结各显示器的画面。OCR 和抠图在本机运行。只有启用麦克风录音时才会申请麦克风权限。
+- 默认关闭自动保存，截图历史仅在本次运行中保留，最多 30 张、合计 120 MB。选择保留 1、7 或 30 天后，原图会以未加密的文件保存在应用沙盒内。
+- 普通截图默认复制到系统剪贴板。如需限制跨设备粘贴，可在「设置 → 数据与权限」开启「复制时仅限本机使用」。其他剪贴板工具仍可能保留副本。
+
+> **分享敏感截图前**，建议先关闭历史和自动保存，把默认操作设为「直接标注」。用实色遮挡覆盖敏感内容，再按 ⌘S 导出 PNG。`.snaplet` 是可编辑项目，包含完整原图和编辑步骤。
+
+## 开发与验证
+
+```sh
+./test.sh
+./Tools/scroll-replay.sh
+```
+
+第一条命令运行功能测试，第二条用合成页面检查不同滚动步长下的拼接像素。更多测试见[性能测试方法](PERFORMANCE.md)。如需分发自己的构建，请统一替换资源、Swift 文件和工具脚本中的示例标识符前缀 `org.example`。
+
+[使用指南](docs/guide.md) · [构建和验证](docs/guide.md#构建和验证) · [设计参考](docs/guide.md#设计参考)

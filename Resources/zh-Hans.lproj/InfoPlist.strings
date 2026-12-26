@@ -1,0 +1,3 @@
+"NSScreenCaptureUsageDescription" = "按你的指令截取屏幕、识别文字或录制视频，在本机处理。";
+"NSMicrophoneUsageDescription" = "仅在你选择录制麦克风时，将声音加入视频。";
+"Snaplet Annotation Project" = "Snaplet 标注项目";

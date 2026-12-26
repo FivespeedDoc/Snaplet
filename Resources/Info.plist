@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleDevelopmentRegion</key><string>en</string>
+<key>CFBundleLocalizations</key><array><string>zh-Hans</string><string>en</string></array>
+<key>CFBundleExecutable</key><string>Snaplet</string>
+<key>CFBundleDisplayName</key><string>Snaplet</string>
+<key>CFBundleIdentifier</key><string>org.example.Snaplet</string>
+<key>CFBundleName</key><string>Snaplet</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleIconFile</key><string>Snaplet</string>
+<key>CFBundleShortVersionString</key><string>1.6.0</string>
+<key>CFBundleVersion</key><string>9</string>
+<key>LSMinimumSystemVersion</key><string>15.0</string>
+<key>LSUIElement</key><true/>
+<key>LSMultipleInstancesProhibited</key><true/>
+<key>NSHighResolutionCapable</key><true/>
+<key>NSPrincipalClass</key><string>NSApplication</string>
+<key>NSScreenCaptureUsageDescription</key><string>Snaplet captures your screen on request for screenshots, on-device text recognition, or video recording.</string>
+<key>NSMicrophoneUsageDescription</key><string>Snaplet adds your voice to recordings only when you enable the microphone.</string>
+<key>NSHumanReadableCopyright</key><string>Snaplet · 2026</string>
+<key>UTExportedTypeDeclarations</key><array><dict>
+<key>UTTypeIdentifier</key><string>org.example.snaplet.project</string>
+<key>UTTypeDescription</key><string>Snaplet Annotation Project</string>
+<key>UTTypeConformsTo</key><array><string>public.data</string></array>
+<key>UTTypeTagSpecification</key><dict>
+<key>public.filename-extension</key><array><string>snaplet</string></array>
+</dict></dict></array>
+<key>CFBundleDocumentTypes</key><array><dict>
+<key>CFBundleTypeName</key><string>Snaplet Annotation Project</string>
+<key>CFBundleTypeRole</key><string>Editor</string>
+<key>LSHandlerRank</key><string>Owner</string>
+<key>LSItemContentTypes</key><array><string>org.example.snaplet.project</string></array>
+</dict></array>
+</dict></plist>

@@ -1,0 +1,3 @@
+"NSScreenCaptureUsageDescription" = "Snaplet captures your screen on request for screenshots, on-device text recognition, or video recording.";
+"NSMicrophoneUsageDescription" = "Snaplet adds your voice to recordings only when you enable the microphone.";
+"Snaplet Annotation Project" = "Snaplet Annotation Project";
